@@ -132,7 +132,7 @@ Faulting 机制避免了拿一个对象时把它所有的关系对象，以及�
 
 先到 cache 队列查询 cache 是否存在，存在则返回，不存在则同步到 DB 队列查询数据库，从 DB 队列返回后，回到 cache 队列先更新 cache，然后再返回。
 
-![查询操作](./TreadModeGet.png)
+![](ThreadModeGet.png)
 
 2）按 where 的查询操作
 
@@ -142,6 +142,7 @@ Faulting 机制避免了拿一个对象时把它所有的关系对象，以及�
 
 先到 cache 队列更新 cache，然后异步调起 DB 队列执行数据库操作。
 
+![](ThreadModeSave.png)
 
 ## 自动批量写入
 

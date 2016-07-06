@@ -1,4 +1,4 @@
-GYDataCenter 是一个 SQLite 数据库框架，提供了一套简单易用的面向对象的数据操作接口，同时有保留了 SQL 查询的灵活性。GYDataCenter 简单易上手，相对于 CoreData，GYDataCenter 的学习成本更低。同时，根据自己的需求，开发者可以更方便地划分数据库，设计数据库表，索引等。
+GYDataCenter 是一个 SQLite 数据库框架，提供了一套简单易用的面向对象的数据操作接口，同时保留了 SQL 查询的灵活性。GYDataCenter 简单易上手，相对于 CoreData，GYDataCenter 的学习成本更低。同时，根据自己的需求，开发者可以更方便地划分数据库，设计数据库表，数据库索引等。
 
 # 概览
 
@@ -15,7 +15,7 @@ GYDataCenter 具有以下特性：
 
 # 使用方法
 
-1）把 Model 类继承于 GYModelObject。
+1）把 model 类继承于 GYModelObject。
 ```objc
 @interface Employee : GYModelObject
 @property (nonatomic, assign) NSInteger employeeId;
@@ -24,6 +24,7 @@ GYDataCenter 具有以下特性：
 @property (nonatomic, strong) Department *department;
 @end
 ```
+
 2）实现下面的 protocol 方法，指定数据库名，表名，指定哪个 property 做为主键（主键可以为 nil），以及哪些 property 需要持久化。
 ```objc
 + (NSString *)dbName {
@@ -159,6 +160,6 @@ Faulting 机制避免了拿一个对象时把它所有的关系对象，以及�
 ## ANALYZE 优化查询
 [ANALYZE](https://www.sqlite.org/lang_analyze.html) 是 SQLite 提供的一个工具，执行 ANALYZE 命令后 SQLite 会收集数据和索引的统计信息，并将这些统计信息存于数据库文件的一个内部表里（sqlite_stat1）。这些统计数据可以帮助 SQLite 在执行 SQL 时选择更优的策略，从而提高数据库性能。
 
-ANALYZE 命令产生的统计数据不会自动更新，随着数据库写操作的不断累积，这些统计信息变得不准确，需要重新执行 ANALYZE 命令。根据这点，GYDataCenter 统计写操作的次数，当写操作累计达到一定次数时（默认 500），GYDataCenter 会在 app 进入后台时执行一次 ANALYZE 命令，以此优化性能。
+ANALYZE 命令产生的统计数据不会自动更新，随着数据库写操作的不断累积，这些统计信息会变得不准确，需要重新执行 ANALYZE 命令。根据这点，GYDataCenter 统计写操作的次数，当写操作累计达到一定次数时（默认 500），GYDataCenter 会在 app 进入后台时执行一次 ANALYZE 命令，以此优化性能。
 
 ANALYZE 命令的执行是比较快的，在实际项目的实践中发现，ANALYZE 命令的执行时间是几十毫秒级别，因此，不必担心由于 ANALYZE 执行太慢导致 app 被系统 kill 掉。
